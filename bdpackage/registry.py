@@ -24,3 +24,17 @@ class Person:
 
         
     
+class VIPContact(Person):
+
+    def __init__(self, name, birthday, notes):
+        super().__init__(name, birthday)
+        self._notes = notes
+
+    def get_notes(self):
+        return self._notes
+
+    def set_notes(self, notes):
+        self._notes = notes
+
+    def __str__(self):
+        return f"{super().__str__()} | Notes: {self._notes}"
