@@ -1,4 +1,6 @@
 
+import csv
+
 class Person:
 
     def __init__(self, name, birthday):
@@ -38,3 +40,31 @@ class VIPContact(Person):
 
     def __str__(self):
         return f"{super().__str__()} | Notes: {self._notes}"
+
+
+
+
+class BirthdayRegistry:
+
+    def __init__(self):
+        self.contacts = []
+
+    @classmethod
+    def from_csv(cls, filename):
+        registry = cls()
+        with open(filename,'r') as file:
+            reader = csv.reader(file)
+            next(reader)
+
+            for row in reader:
+                name = row[0]
+                date = row[1]
+                if len(row) > 2 and row[2]:   
+                    person = VIPContact(name, date, row[2])
+                else:
+                    person = Person(name, date)
+                registry.contacts.append(person)
+
+        return registry
+
+    
