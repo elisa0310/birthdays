@@ -25,3 +25,14 @@ for c in registry.contacts:
     print(c)
 
 
+print(BirthdayRegistry.validate_name('Albert Eninstein'))
+print(BirthdayRegistry.validate_name('Al'))
+print(BirthdayRegistry.validate_name('Eninstein'))
+
+
+
+print(BirthdayRegistry.validate_date('03/14/1879'))
+print(BirthdayRegistry.validate_date('14-03-1879'))
+
+
+

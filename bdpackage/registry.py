@@ -1,5 +1,8 @@
 
 import csv
+import datetime
+
+from datetime import datetime
 
 class Person:
 
@@ -67,4 +70,32 @@ class BirthdayRegistry:
 
         return registry
 
-    
+
+    @staticmethod
+    def validate_name(name_str):
+        if not isinstance(name_str, str):
+            return False
+
+        name = name_str.strip()
+        if len(name) <= 3:
+            return False
+
+        if ' ' not in name:
+            return False
+
+        else:
+            return True
+
+
+    @staticmethod
+    def validate_date(date_str):
+        if not isinstance(date_str, str):
+            return False
+
+        try:
+            datetime.strptime(date_str.strip(), '%m/%d/%Y')
+            return True
+
+        except ValueError:
+            return False
+        
