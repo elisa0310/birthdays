@@ -2,23 +2,45 @@
 
 import argparse
 
-from bdpackage.bdmodule import get_birthdays, return_birthday
 
-birthdays = get_birthdays()
+from bdpackage.registry import BirthdayRegistry
 
-firstnames = []
-lastnames = []
-for full_name in birthdays:
-    first, last = full_name.split(" ", 1)
-    firstnames.append(first)
-    lastnames.append(last)
+
+registry = BirthdayRegistry.from_csv('birthdays.csv')
+
+
+#birthdays = get_birthdays()
+
+#firstnames = []
+#lastnames = []
+#for full_name in birthdays:
+    #first, last = full_name.split(" ", 1)
+    #firstnames.append(first)
+    #lastnames.append(last)
+    
+valid_firstnames = [contact.get_name().split()[0] for contact in registry.contacts]
+
+valid_lastnames = [contact.get_name().split()[1] for contact in registry.contacts]
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--firstname", required=True, choices=firstnames, help="Choose only names contained in the bdmodule file")
-parser.add_argument("--lastname", required=True, choices=lastnames, help="Choose only surnmanes contained in the bdmodule fle")
+#parser.add_argument("--firstname", required=True, choices=firstnames, help="Choose only names contained in the bdmodule file")
+#parser.add_argument("--lastname", required=True, choices=lastnames, help="Choose only surnmanes contained in the bdmodule fle")
+
+parser.add_argument("--firstname", required=True, choices=valid_firstnames, help="Specify the first name of the contact (e.g., --firstname Albert)")
+parser.add_argument("--lastname", required=True, choices=valid_lastnames, help="Specify the last name of the contact (e.g., --lastname Einstein)")
+
+
 args = parser.parse_args()
 
-full_name = args.firstname + " " + args.lastname
+contact = args.firstname + " " + args.lastname
 
-print(return_birthday(full_name))
+for x in registry.contacts:
+    if x.get_name() == contact:
+        print(x.__str__())
+        break
+else:
+    print('name not found')
+        
+
+
 
