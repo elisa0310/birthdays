@@ -60,14 +60,15 @@ class BirthdayRegistry:
             next(reader)
 
             for row in reader:
-                name = row[0]
-                date = row[1]
-                if len(row) > 2 and row[2]:   
-                    person = VIPContact(name, date, row[2])
+                name = row[0].strip()
+                date = row[1].strip()
+                if not cls.validate_name(name) or not cls.validate_date(date):
+                    continue
+                if len(row) > 2 and row[2].strip():
+                    person = VIPContact(name, date, row[2].strip())
                 else:
                     person = Person(name, date)
                 registry.contacts.append(person)
-
         return registry
 
 
