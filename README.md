@@ -23,3 +23,11 @@ Test push Martina
 Modification to resolve my issue
 
 This is a second commit
+
+## Running the tests
+
+The project includes a test suite in the `tests/` folder, written with Python's built-in `unittest` framework. It contains:
+- a smoke test for `Person` and `VIPContact`;
+- tests for the static validation methods `validate_name` and `validate_date`;
+- a test for `BirthdayRegistry.from_csv`, which uses a temporary CSV file created in `setUp()` and deleted in `tearDown()`.
+
